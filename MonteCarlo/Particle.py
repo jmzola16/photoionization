@@ -64,9 +64,12 @@ class Particle:
         # Return the distance travelled
         return path_length
             
-    def reduce_weight(self, path_length, Sigma):
+    def reduce_weight(self, path_length, Sigma, photoi):
         # Reduce the particle length by the path length traveled
-        self.w *= math.exp(-Sigma*path_length)
+        if self.w*(1 - math.exp(-Sigma*path_length)) > photoi:
+            self.w -= photoi
+        else:
+            self.w *= math.exp(-Sigma*path_length)
 
     def copy(self):
         # Return a deep copy of a particle object, for use in copying the census list

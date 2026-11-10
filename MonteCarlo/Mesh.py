@@ -7,7 +7,7 @@ import Utils.CrossSectionFunctions as xsf
 from MonteCarlo.Particle import Particle
 import matplotlib.pyplot as plt
 from numba.experimental import jitclass
-from numba import int32, float64, typeof, types
+from numba import int32, int64, float64, typeof, types
 from numba.typed import List
 import math
 
@@ -545,3 +545,22 @@ class Mesh:
             assert 0
 
         return ni_update
+
+spec = [
+    ('dim', int64),
+    ('cells_per_dim', int64[:]),
+    ('n_cells', int64),
+    ('cell_edges', float64[:]),
+    ('cell_centers', float64[:]),
+    ('cell_widths', float64[:]),
+    ('bcs', int64[:]),
+    ('ni', float64[:, :]),
+    ('dni', float64[:, :]),
+    ('ne', float64[:]),
+    ('T', float64[:]),
+    ('dT', float64[:]),
+    ('flux', float64[:]),
+    ('n_groups', int64),
+    ('multigroup_energy_density', float64[:]),
+    ('particle_tally', int64[:])
+]
